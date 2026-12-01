@@ -8,7 +8,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win --publish never",
+    "dist:win": "node scripts/dist-windows.cjs",
     "dist:mac": "electron-builder --mac --publish never"
   },
   "devDependencies": {
@@ -21,15 +21,24 @@
     "directories": {
       "output": "dist"
     },
+    "toolsets": {
+      "winCodeSign": "1.1.0"
+    },
     "files": [
       "src/**/*",
       "package.json"
     ],
     "win": {
       "target": [
-        "nsis",
-        "zip"
+        {
+          "target": "appx",
+          "arch": ["x64"]
+        }
       ],
+      "icon": "build/offiz-windows.png",
+      "signtoolOptions": {
+        "signingHashAlgorithms": ["sha256"]
+      },
       "extraFiles": [
         {
           "from": "LEIA-ME-WINDOWS.txt",
@@ -37,10 +46,15 @@
         }
       ]
     },
-    "nsis": {
-      "oneClick": true,
-      "perMachine": false,
-      "deleteAppDataOnUninstall": false
+    "appx": {
+      "artifactName": "Offiz.msix",
+      "applicationId": "Offiz",
+      "identityName": "Offiz.Local",
+      "publisher": "CN=Offiz Development",
+      "publisherDisplayName": "Offiz",
+      "languages": ["pt-BR", "en-US"],
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0"
     },
     "mac": {
       "target": [

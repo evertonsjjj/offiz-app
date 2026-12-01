@@ -1,47 +1,18 @@
-OFFIZ DESKTOP — COMO EXECUTAR NO WINDOWS
-=========================================
+OFFIZ DESKTOP PARA WINDOWS
 
-Você baixou o Offiz em ZIP. Para rodar:
+Instalador atual e informações de acesso
+https://offiz.com.br/conta/downloads
 
-1. CLIQUE COM O BOTÃO DIREITO no arquivo ZIP baixado e escolha
-   "Extrair tudo..." (extraia para qualquer pasta, ex.: Documentos\Offiz).
+REPRODUÇÃO HISTÓRICA DO MSIX 0.2.5
 
-2. Se o Windows mostrar o aviso "o Windows protegeu o seu computador"
-   (SmartScreen) ao abrir o Offiz.exe:
-   - Clique em "Mais informações" e depois em "Executar assim mesmo".
-   OU, antes de extrair:
-   - Botão direito no ZIP > Propriedades > marque "Desbloquear" > OK.
+Este guia pertence ao cliente conectado 0.2.5 para Windows x64. Para reproduzir o empacotamento manual, siga o README deste repositório.
 
-3. Abra o Offiz.exe (dentro da pasta extraída). Pronto!
+1. Verifique o manifesto do Offiz.msix com o script scripts/verify-msix.ps1. Para instalar a compilação histórica, use um pacote assinado por um editor confiável.
+2. Abra Offiz.msix com o Instalador de Aplicativos e confira o nome do editor.
+3. Após instalar, abra Offiz no menu Iniciar e entre com sua conta.
 
-POR QUE ESSE AVISO APARECE?
-O Offiz ainda não usa um certificado pago de assinatura de código —
-o aviso é padrão do Windows para qualquer app novo sem certificado,
-não é um alerta de vírus. O código do app é público em:
-https://github.com/evertonsjjj/offiz-app
+Um pacote de validação sem assinatura serve para conferir o conteúdo e preparar o envio à Store. Para instalação direta, use um pacote assinado por um editor confiável.
 
-PRIMEIROS PASSOS
-- Ao abrir, entre com o mesmo e-mail e senha do site (offiz.com.br).
-- Para rodar as tarefas no SEU computador com o SEU plano do Claude
-  (sem custo por token): Menu "Offiz" > "Motor local..." e siga os
-  passos (instalar/conectar o Claude e parear a organização).
+Para ligar o motor local, abra Offiz → Motor local. Siga os passos de pareamento e conexão ao Claude Code ou Codex CLI. A organização determina o motor usado em cada trabalho.
 
-Dúvidas: https://github.com/evertonsjjj/offiz-app#readme
-
-
-MOTOR CODEX (organizacao com provedor OpenAI)
----------------------------------------------
-O app roda DOIS motores: Claude Code (Anthropic) e Codex CLI (OpenAI).
-Qual deles executa cada tarefa e decidido pela organizacao (Sala das
-maquinas -> Provedor de IA); o app obedece.
-
-Instalar o Codex CLI (PowerShell):
-
-    npm install -g @openai/codex@0.150.0
-    codex --version
-
-(Requer Node.js: https://nodejs.org. A versao e fixada na que o contrato
-do Offiz foi validado.)
-
-Login e OPCIONAL: as tarefas da organizacao rodam com a CHAVE dela, que
-chega pelo pareamento. `codex login` so serve para voce testar o CLI a mao.
+Suporte e código: https://github.com/evertonsjjj/offiz-app#readme

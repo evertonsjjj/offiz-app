@@ -1,14 +1,8 @@
-# Offiz Standalone — espelho do site com motor local
+# Offiz Standalone 0.2.5 — código histórico
 
-> **Suporte atual: Windows.** A distribuição e o suporte para Mac estão suspensos por enquanto.
-> [Baixar e instalar o Offiz para Windows](https://github.com/evertonsjjj/offiz-app/releases/tag/v0.2.13).
+**Para instalar o Offiz atual no Windows ou Mac, entre na sua conta.** [Downloads do Offiz](https://offiz.com.br/conta/downloads)
 
-App desktop para Windows que o cliente baixa e instala. A janela principal é o
-**próprio site** (offiz.com.br) — toda a engine, dados e UI ficam no servidor,
-o app nunca desatualiza. O que o app adiciona é o **motor local**: um worker
-que roda as tarefas da organização do cliente **nesta máquina**, com o **Claude
-Code CLI dele** (login/assinatura própria) — em `motor_modo = "cli"` o custo
-por token **não** entra no ledger do Offiz.
+Este repositório preserva a versão 0.2.5 do cliente conectado e sua receita manual de empacotamento. Na versão descrita abaixo, a janela carregava o site e o motor local executava tarefas com o Claude Code do cliente. O aplicativo atual usa interface, backend e dados no computador da pessoa.
 
 ```
 Máquina do cliente                          Servidor (Coolify)
@@ -23,7 +17,7 @@ Máquina do cliente                          Servidor (Coolify)
 └─────────────────────────────┘
 ```
 
-## Fluxo do cliente (3 passos, tudo no app)
+## Fluxo do cliente na versão 0.2.5
 
 1. **Login no site** — a janela principal É o site; entra com e-mail/senha normais.
 2. **Parear** — painel *Motor local* (menu ⚙️ ou `Ctrl+M`) → "Parear com o site".
@@ -54,8 +48,7 @@ rodam aqui com `--dangerously-skip-permissions` dentro de um workspace isolado
 ## Dev
 
 ```powershell
-cd webapp/standalone
-npm install
+npm ci
 # apontando para o ambiente local:
 $env:OFFIZ_SITE_URL    = "http://localhost:5173"
 $env:OFFIZ_BACKEND_URL = "http://localhost:8100"
@@ -66,18 +59,26 @@ Config persistida em `%APPDATA%/offiz-standalone/config.json`
 As envs acima têm
 precedência mas não são gravadas.
 
-## Requisitos do cliente
+## Requisitos do MSIX histórico
 
 | Sistema | Mínimo | Desde |
 | --- | --- | --- |
-| Windows | 10 ou mais novo | sempre |
-## Empacotar
+| Windows | 10 versão 1809 ou mais nova, x64 | MSIX |
 
-```bash
-npm run dist:win   # NSIS one-click + zip (rodar no Windows)
+## Reproduzir o MSIX 0.2.5 manualmente
+
+```powershell
+npm ci
+npm run dist:win
+.\scripts\verify-msix.ps1
 ```
 
-O pacote Windows ainda não tem assinatura de editor. Confira a origem e o SHA-256 publicado antes de decidir abrir o arquivo.
+O Windows usa `dist/Offiz.msix` (x64), gerado pelo MakeAppx a partir dos arquivos Electron. O número do manifesto segue `major + 1`, `minor`, `patch` e `0` para atender à Store. A versão exibida no Offiz segue a versão do aplicativo. Os artefatos Mac continuam DMG e ZIP universais.
+
+- **Bancada.** O comando usa `Offiz.Local` e `CN=Offiz Development` como identidade de teste. Sem certificado, o pacote serve para conferir manifesto e conteúdo. Para instalar fora da Store, assine com um certificado confiável para o Windows e com o mesmo `Publisher` do manifesto.
+- **Identidade do pacote.** A receita lê OFFIZ_MSIX_IDENTITY_NAME e OFFIZ_MSIX_PUBLISHER em conjunto. O nome de exibição pode ser informado em OFFIZ_MSIX_PUBLISHER_DISPLAY_NAME. O comando local grava o arquivo na pasta dist.
+
+[Preparar Electron para MSIX e Microsoft Store](https://learn.microsoft.com/pt-br/windows/apps/dev-tools/winapp-cli/guides/electron-packaging) · [Identidade do pacote](https://learn.microsoft.com/pt-br/windows/apps/desktop/modernize/package-identity-overview).
 
 ## Segurança
 
