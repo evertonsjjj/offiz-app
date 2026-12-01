@@ -1,18 +1,11 @@
-DOCUMENTO LEGADO - 13/09/2026
-O aplicativo tem distribuicao e suporte somente para Windows por enquanto.
-As instrucoes abaixo registram a distribuicao Mac anterior.
-Versao Windows atual: https://github.com/evertonsjjj/offiz-app/releases/latest
+OFFIZ DESKTOP PARA MAC
 
-OFFIZ DESKTOP — COMO EXECUTAR NO MAC
-=====================================
+Instalador atual e informações de acesso
+https://offiz.com.br/conta/downloads
 
-ANTES DE TUDO: QUAL macOS VOCÊ TEM?
-A partir da versão 0.2.5 o Offiz exige macOS 13 (Ventura) ou mais novo.
-Confira no menu da maçã > "Sobre este Mac". Em Big Sur (11) ou Monterey
-(12) o app NÃO abre — e o comando de quarentena do passo 3 não resolve
-esse caso, porque o problema é outro. Se o seu Mac for mais antigo, baixe
-a versão 0.2.4, que continua disponível:
-https://github.com/evertonsjjj/offiz-app/releases/tag/v0.2.4
+GUIA HISTÓRICO DO ZIP PARA MAC — 13/09/2026
+
+As instruções abaixo registram o funcionamento dos antigos pacotes ZIP. A versão 0.2.5 exigia macOS 13 (Ventura) ou posterior.
 
 Você baixou o Offiz em ZIP. Para rodar:
 
